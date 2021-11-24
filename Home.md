@@ -1,0 +1,43 @@
+Welcome to the react-paypal wiki!
+
+# Deploy
+
+.github\workflows\ci.yml
+
+```js
+name: GitHub Actions Build and Deploy Demo
+on:
+  push:
+    branches:
+      - main
+jobs:
+  build-and-deploy:
+    if: "contains(github.event.head_commit.message, 'ci:')"
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v2 # If you're using actions/checkout@v2 you must set persist-credentials to false in most cases for the deployment to work correctly.
+      with:
+        persist-credentials: false
+    - name: Install and Build
+      run: |
+        yarn 
+        yarn build
+    - name: Deploy
+      uses: JamesIves/github-pages-deploy-action@releases/v3
+      with:
+        ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+        BRANCH: gh-pages
+        FOLDER: build
+```
+
+react-paypal/settings/secrets/actions
+
+Repository secrets
+`ACCESS_TOKEN`
+
+
+package.json
+```js
+  "homepage": "https://jacobhsu.github.io/react-paypal",
+```
