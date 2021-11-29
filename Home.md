@@ -1,4 +1,8 @@
 Welcome to the react-paypal wiki!
+# Docs
+
+[how-a-client-integration-works](https://developer.paypal.com/docs/checkout/integrate/#how-a-client-integration-works)
+[Test the button code in the interactive demo](https://developer.paypal.com/demo/checkout/#/pattern/client)
 
 # Deploy
 
